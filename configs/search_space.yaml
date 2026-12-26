@@ -1,0 +1,19 @@
+# E000098. Mother wavelet of the Wav-KAN regression model (4 wavelets) on 4 closed-form formulas, AdamW. Protocol of E000026-r2: equal tuning budget per (task, arm),
+# 12 random-search trials with INDEPENDENT draws per (task, arm), each trial trained with 3 tuning seeds (score = mean validation nRMSE), 1500 full-batch steps as the final runs.
+sampler_seed: 20261298
+n_trials: 12
+steps: 1500               # full-batch, cosine schedule to zero, fp32
+tune_seeds: [1000, 1001, 1002]
+space:                    # log-uniform ranges [low, high]; every arm tunes exactly these 4 hyperparameters
+  lr: [1.0e-3, 3.0e-2]
+  weight_decay: [1.0e-6, 1.0e-2]
+  head_init_mult: [0.1, 3.0]
+  one_minus_beta2: [1.0e-3, 1.0e-1]
+final_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]   # seeds 0-9 SELECT the best and the worst wavelet per formula, seeds 10-19 CONFIRM
+final_data_seed_base: 100                        # tuning data = seed 777; finals: a new data draw per seed (data seed 100 + seed)
+tasks: [gauss, relmom, coulomb, planck]
+arms:
+  mexhat:  "Mexican hat (Ricker): (1 - z^2) exp(-z^2/2)"
+  morlet:  "real Morlet, central frequency 5: cos(5 z) exp(-z^2/2)"
+  dog:     "derivative of a Gaussian: -z exp(-z^2/2)"
+  shannon: "real Shannon: sinc(z/2) cos(3 pi z / 2), normalised sinc"

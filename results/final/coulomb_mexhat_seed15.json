@@ -1,0 +1,17 @@
+{
+ "task": "coulomb",
+ "arm": "mexhat",
+ "seed": 15,
+ "data_seed": 115,
+ "cfg": {
+  "lr": 0.020610212969436565,
+  "weight_decay": 4.605500646283205e-06,
+  "head_init_mult": 1.1902646320193604,
+  "one_minus_beta2": 0.013011185172185977
+ },
+ "val_nrmse": 0.009831517934799194,
+ "test_nrmse": 0.009900997392833233,
+ "train_seconds": 10.779705793014728,
+ "diverged": false,
+ "params": 4478
+}

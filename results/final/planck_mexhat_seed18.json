@@ -1,0 +1,17 @@
+{
+ "task": "planck",
+ "arm": "mexhat",
+ "seed": 18,
+ "data_seed": 118,
+ "cfg": {
+  "lr": 0.024329149246613665,
+  "weight_decay": 0.0005742632619239785,
+  "head_init_mult": 0.35351035538689624,
+  "one_minus_beta2": 0.029892358379226616
+ },
+ "val_nrmse": 0.0017325315857306123,
+ "test_nrmse": 0.0014180901926010847,
+ "train_seconds": 10.536318748025224,
+ "diverged": false,
+ "params": 4367
+}

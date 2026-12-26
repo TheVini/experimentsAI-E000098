@@ -1,0 +1,17 @@
+{
+ "task": "coulomb",
+ "arm": "shannon",
+ "seed": 2,
+ "data_seed": 102,
+ "cfg": {
+  "lr": 0.010836606307762408,
+  "weight_decay": 0.009405023636162392,
+  "head_init_mult": 1.2303677991117008,
+  "one_minus_beta2": 0.00993976728168879
+ },
+ "val_nrmse": 0.30250903964042664,
+ "test_nrmse": 0.3029686212539673,
+ "train_seconds": 11.947071421018336,
+ "diverged": false,
+ "params": 4478
+}

@@ -1,0 +1,17 @@
+{
+ "task": "planck",
+ "arm": "dog",
+ "seed": 18,
+ "data_seed": 118,
+ "cfg": {
+  "lr": 0.01989574964391716,
+  "weight_decay": 3.674426021343194e-05,
+  "head_init_mult": 0.3710944880007636,
+  "one_minus_beta2": 0.021732233857251395
+ },
+ "val_nrmse": 0.00119412736967206,
+ "test_nrmse": 0.0012705657863989472,
+ "train_seconds": 9.029713644005824,
+ "diverged": false,
+ "params": 4367
+}

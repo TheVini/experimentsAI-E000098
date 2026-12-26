@@ -1,0 +1,17 @@
+{
+ "task": "relmom",
+ "arm": "dog",
+ "seed": 17,
+ "data_seed": 117,
+ "cfg": {
+  "lr": 0.02652414509115303,
+  "weight_decay": 3.573315551808899e-05,
+  "head_init_mult": 0.396884705800094,
+  "one_minus_beta2": 0.02413576837522215
+ },
+ "val_nrmse": 0.0015919219003990293,
+ "test_nrmse": 0.0014300440670922399,
+ "train_seconds": 9.024251191993244,
+ "diverged": false,
+ "params": 4367
+}

@@ -1,0 +1,17 @@
+{
+ "task": "gauss",
+ "arm": "morlet",
+ "seed": 2,
+ "data_seed": 102,
+ "cfg": {
+  "lr": 0.012013556644588613,
+  "weight_decay": 0.0001229571961446042,
+  "head_init_mult": 2.930936260318773,
+  "one_minus_beta2": 0.0024011373040926254
+ },
+ "val_nrmse": 0.10860747843980789,
+ "test_nrmse": 0.10458502918481827,
+ "train_seconds": 10.296761977981078,
+ "diverged": false,
+ "params": 4367
+}

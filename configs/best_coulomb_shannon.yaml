@@ -1,0 +1,8 @@
+arm: shannon
+head_init_mult: 1.2303677991117008
+lr: 0.010836606307762408
+median_val_nrmse: 0.31984649101893103
+one_minus_beta2: 0.00993976728168879
+task: coulomb
+val_nrmse: 0.2942551076412201
+weight_decay: 0.009405023636162392

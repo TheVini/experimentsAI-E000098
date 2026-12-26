@@ -1,0 +1,177 @@
+id: E000098
+title: Which mother wavelet should a Wav-KAN regression model use? Mexican hat, Morlet, derivative of Gaussian and Shannon
+  on four closed-form formulas
+slug: wavkan-mother-wavelet
+status: concluded
+derived_from: E000026-r2
+techniques:
+- Wav-KAN (wavelet Kolmogorov-Arnold network)
+- mother wavelet ablation
+- AdamW
+- selection and confirmation seeds
+- one-sided Welch on log nRMSE with Holm
+- independent tuning draws per cell
+references:
+- title: 'Wav-KAN: Wavelet Kolmogorov-Arnold Networks (arXiv:2405.12832), found in the 2026-12-25 search'
+  url: https://arxiv.org/abs/2405.12832
+  reason: the architecture; reports gains over spline KAN and MLP, the snippets do not show a per-wavelet regression ablation
+- title: A Practitioner's Guide to Kolmogorov-Arnold Networks (arXiv:2510.25781), found in the 2026-12-25 search
+  url: https://arxiv.org/abs/2510.25781
+  reason: states that KAN performance is critically influenced by the choice of basis function and compares bases on PDEs;
+    not a wavelet regression ablation on closed-form formulas
+- title: Wavelet-based KANs for physics-informed settings, found in the 2026-12-25 search
+  url: https://arxiv.org/abs/2502.00280
+  reason: the mother-wavelet frequency affects the neural tangent kernel and convergence of high-frequency components; physics-informed
+    networks, not regression
+- title: E000003, E000012, E000026-r2 (this repository)
+  url: https://github.com/TheVini/experimentsAI-E000026-r2
+  reason: 'parents: the Wav-KAN regression models, tasks and tuning protocol with the Mexican hat'
+fields:
+- kolmogorov-arnold networks
+- regression
+hypothesis:
+  h1: In the 2-layer Wav-KAN regression model of E000026-r2 (width matched to a 64-wide MLP, about 4 400 parameters, AdamW,
+    each wavelet tuned with 12 independent trials of 3 tuning seeds per formula), the wavelet that is best on seeds 0 to 9
+    of a formula has a test nRMSE at least 20% lower than the wavelet that is worst on those seeds when both are re-measured
+    on seeds 10 to 19 (new data draws) on at least 2 of the 4 formulas gauss, relmom, coulomb and planck (one-sided Welch
+    on log nRMSE, H0 ratio >= 0.8, Holm over 4), and the best wavelet selected on seeds 0 to 9 is not the same on all four
+    formulas; the wavelets are Mexican hat, real Morlet (frequency 5), derivative of a Gaussian and real Shannon.
+  h0: On fewer than 2 formulas is the confirmed best-to-worst ratio below 0.8, or the same wavelet is best on all four formulas
+    (or both); each component is reported separately.
+  preregistered_on: '2026-12-25'
+  preregistered_commit: daa7f87
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- Wav-KAN
+- mother wavelet
+- regression
+- closed-form formulas
+pros:
+- 'Pre-registered selection and confirmation design on disjoint seeds (0 to 9 select, 10 to 19 with new data confirm), 16
+  cells with 12 independent tuning trials of 3 seeds each and 20 final seeds: the wavelet choice changes the test nRMSE by
+  a factor of 50 to 90 between the best and the worst wavelet on every formula (Holm p < 1e-12)'
+- 'Shows that the best smooth wavelet depends on the formula: the Mexican hat is best on gauss (0.58 [0.53, 0.63] of the derivative
+  of a Gaussian) and the derivative of a Gaussian on relmom and coulomb (the Mexican hat is 1.68 [1.54, 1.84] and 1.80 [1.63,
+  1.98] times worse), so the inherited choice is not free'
+- 'Quantifies the cost of an untested design choice used in four earlier experiments and gives a concrete rule for the next
+  Wav-KAN runs: try the derivative of a Gaussian beside the Mexican hat and do not use the real Morlet (frequency 5) or Shannon
+  wavelets with these ranges'
+cons:
+- 'Criterion A is easy to meet: the real Morlet at frequency 5 and the Shannon wavelet were not tuned (their frequency and
+  form are fixed and the learning-rate ranges were set for the Mexican hat), so the 50 to 90 times gap measures that mismatch,
+  not the best that these wavelets can do'
+- The Mexican hat against derivative of a Gaussian comparison, the informative one, is post-hoc and exploratory (all 20 seeds,
+  uncorrected); on planck the two are equal, so the 'best differs' of criterion B rests partly on a tie
+- Four smooth closed-form formulas with 2 to 3 inputs, one width (about 4 400 parameters), AdamW and 1 500 full-batch steps;
+  the real datasets, Muon and larger models were not tested
+potential_benefits: Gives a cheap, evidence-based default for Wav-KAN regression models (try the derivative of a Gaussian
+  beside the Mexican hat, avoid real Morlet and Shannon at fixed settings) and a reason to re-check earlier Wav-KAN conclusions
+  that used the Mexican hat only
+conclusion: 'H1 is supported by the pre-registered rule (criteria A and B both met), but the two criteria are weaker than
+  they look and the informative result is the crossing between two wavelets. A: on all 4 formulas the selected best wavelet
+  has a confirmed test nRMSE 50 to 90 times lower than the selected worst (ratios 0.011 to 0.021, Holm p < 1e-12), because
+  the real Morlet (frequency 5) and the Shannon wavelet fit these smooth formulas much worse than the Mexican hat and the
+  derivative of a Gaussian under hyperparameter ranges tuned for the Mexican hat (Morlet 0.08 to 0.33, Shannon 0.03 to 0.31
+  against 0.001 to 0.011 nRMSE). B: the selected best wavelet is not the same on all formulas (Mexican hat on gauss and planck,
+  derivative of a Gaussian on relmom and coulomb), and the crossing is not selection noise on the two formulas that matter:
+  on all 20 seeds the Mexican hat is 0.58 [0.53, 0.63] times the derivative of a Gaussian on gauss (better), 1.68 [1.54, 1.84]
+  times on relmom and 1.80 [1.63, 1.98] on coulomb (worse), and equal on planck (0.97 [0.90, 1.05]; post-hoc, uncorrected).
+  So the wavelet inherited by E000003, E000012, E000026-r2 and E000027 (Mexican hat) costs a factor of about 1.7 to 1.9 in
+  nRMSE on two of four formulas and is the best on one. The expectation written before the run was half wrong: criterion A
+  held as expected but B, which I expected to fail because I thought one smooth wavelet would win everywhere, also held. No
+  run diverged (320 final runs).'
+abstract: 'Every Wav-KAN regression model in this repository used the Mexican hat as mother wavelet without testing it. We
+  trained a two-layer Wav-KAN of about 4 400 parameters with four wavelets (Mexican hat, real Morlet at frequency 5, derivative
+  of a Gaussian, real Shannon) on four closed-form formulas, tuning each of the 16 cells with 12 independent trials of 3 tuning
+  seeds, and using 10 seeds to select the best and worst wavelet per formula and 10 new-data seeds to confirm. The pre-registered
+  claim is supported: on all four formulas the best wavelet has a 50 to 90 times lower test nRMSE than the worst (Holm p <
+  1e-12; Morlet and Shannon are far worse, partly because their settings were not tuned), and the best wavelet is not the
+  same on all formulas: the Mexican hat is best on two (gauss 0.58 [0.53, 0.63] of the derivative of a Gaussian) and the derivative
+  of a Gaussian on two (the Mexican hat is 1.68 and 1.80 times worse), with a tie on planck. The Mexican hat used by earlier
+  experiments therefore costs a factor 1.7 to 1.9 on half of the formulas. Scope is four smooth formulas, one width and one
+  optimizer.'
+concluded_on: '2026-12-26'
+findings:
+- id: F-179
+  kind: positive
+  statement: In the two-layer Wav-KAN regression model (about 4 400 parameters, AdamW, each cell tuned with 12 independent
+    trials of 3 tuning seeds), the mother wavelet changes the test nRMSE by a factor of 50 to 90 between the best and the
+    worst of four wavelets on every one of four closed-form formulas (confirmed on 10 new-data seeds, ratios 0.011 to 0.021,
+    Holm p < 1e-12); the real Morlet (frequency 5) and the Shannon wavelet are the worst, with their settings untuned.
+- id: F-180
+  kind: positive
+  statement: 'The best smooth wavelet depends on the formula: the Mexican hat is best on gauss (nRMSE 0.58 [0.53, 0.63] times
+    that of the derivative of a Gaussian over all 20 seeds) and the derivative of a Gaussian is best on relmom and coulomb
+    (the Mexican hat is 1.68 [1.54, 1.84] and 1.80 [1.63, 1.98] times worse); on planck they tie (0.97 [0.90, 1.05]); post-hoc,
+    uncorrected. The Mexican hat inherited by E000003, E000012, E000026-r2 and E000027 is therefore not a free choice.'
+- id: F-181
+  kind: 'null'
+  statement: 'Before the run I expected the best smooth wavelet to be the same on every formula (criterion B to fail); it
+    was not (selection on seeds 0 to 9: Mexican hat on gauss and planck, derivative of a Gaussian on relmom and coulomb),
+    although on planck the difference between the two is within noise.'
+ers:
+  conclusion:
+    date: '2026-12-26'
+    N: 2.0
+    E: 3.5
+    R: 3.0
+    trl: 3
+    A: 2.0
+    C: 3.0
+    justification:
+      N: 'The two 2026-12-26 searches (snippet-level) found the Wav-KAN paper, a physics-informed wavelet-KAN study and a
+        practitioner''s guide that say the basis matters, but no ablation of the mother wavelet in Wav-KAN regression on closed-form
+        formulas: a known design question tested systematically in a new setting.'
+      E: The pre-registered claim is supported with 20 seeds in 16 cells and a selection and confirmation design on disjoint
+        seeds; the effect is very large (ratios 0.011 to 0.021, Holm p < 1e-12) and the Mexican hat against derivative of
+        a Gaussian crossing is consistent over 20 seeds (1.68 and 1.80 times; post-hoc); but four synthetic formulas, one
+        width and untuned Morlet and Shannon settings limit the claim.
+      R: Pinned uv.lock, committed code, plan pushed before the first run (commit daa7f87); one-command script; synthetic
+        data generated in code, no download; 02:37:52 of summed run time; no clean-clone run and no third-party reproduction.
+      T: 'TRL 3: laboratory experiment on closed-form toy formulas; no application.'
+      A: 'Practical guidance for Wav-KAN regression: try the derivative of a Gaussian beside the Mexican hat (the inherited
+        choice costs 1.7 to 1.9 times in nRMSE on two of four formulas) and avoid the real Morlet at frequency 5 and the Shannon
+        wavelet at fixed settings; a gain of that size is on toy formulas only.'
+      C: Kolmogorov-Arnold networks and their basis-function variants are an active topic in the 2026 papers returned by the
+        searches.
+    search_queries:
+    - Wav-KAN wavelet Kolmogorov-Arnold network choice of mother wavelet Mexican hat Morlet DoG Shannon comparison regression
+      accuracy
+    - learnable wavelet basis function choice ablation KAN function fitting closed-form physics formulas symbolic regression
+      benchmark wavelet type effect
+  last_commit:
+    date: '2026-12-26'
+    N: 2.0
+    E: 3.5
+    R: 3.0
+    trl: 3
+    A: 2.0
+    C: 3.0
+    justification:
+      N: 'The two 2026-12-26 searches (snippet-level) found the Wav-KAN paper, a physics-informed wavelet-KAN study and a
+        practitioner''s guide that say the basis matters, but no ablation of the mother wavelet in Wav-KAN regression on closed-form
+        formulas: a known design question tested systematically in a new setting.'
+      E: The pre-registered claim is supported with 20 seeds in 16 cells and a selection and confirmation design on disjoint
+        seeds; the effect is very large (ratios 0.011 to 0.021, Holm p < 1e-12) and the Mexican hat against derivative of
+        a Gaussian crossing is consistent over 20 seeds (1.68 and 1.80 times; post-hoc); but four synthetic formulas, one
+        width and untuned Morlet and Shannon settings limit the claim.
+      R: Pinned uv.lock, committed code, plan pushed before the first run (commit daa7f87); one-command script; synthetic
+        data generated in code, no download; 02:37:52 of summed run time; no clean-clone run and no third-party reproduction.
+      T: 'TRL 3: laboratory experiment on closed-form toy formulas; no application.'
+      A: 'Practical guidance for Wav-KAN regression: try the derivative of a Gaussian beside the Mexican hat (the inherited
+        choice costs 1.7 to 1.9 times in nRMSE on two of four formulas) and avoid the real Morlet at frequency 5 and the Shannon
+        wavelet at fixed settings; a gain of that size is on toy formulas only.'
+      C: Kolmogorov-Arnold networks and their basis-function variants are an active topic in the 2026 papers returned by the
+        searches.
+    search_queries:
+    - Wav-KAN wavelet Kolmogorov-Arnold network choice of mother wavelet Mexican hat Morlet DoG Shannon comparison regression
+      accuracy
+    - learnable wavelet basis function choice ablation KAN function fitting closed-form physics formulas symbolic regression
+      benchmark wavelet type effect

@@ -1,0 +1,8 @@
+arm: shannon
+head_init_mult: 0.9128175422671891
+lr: 0.021258814369110555
+median_val_nrmse: 0.05369281830887
+one_minus_beta2: 0.05923880248846979
+task: relmom
+val_nrmse: 0.03534569094578425
+weight_decay: 5.805663377632271e-05

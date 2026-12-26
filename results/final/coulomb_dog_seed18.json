@@ -1,0 +1,17 @@
+{
+ "task": "coulomb",
+ "arm": "dog",
+ "seed": 18,
+ "data_seed": 118,
+ "cfg": {
+  "lr": 0.02149252228784575,
+  "weight_decay": 0.0012899069621762228,
+  "head_init_mult": 0.1745723747238938,
+  "one_minus_beta2": 0.03807049566247217
+ },
+ "val_nrmse": 0.005338705610483885,
+ "test_nrmse": 0.006973237730562687,
+ "train_seconds": 9.25494946699473,
+ "diverged": false,
+ "params": 4478
+}

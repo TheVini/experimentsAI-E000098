@@ -1,0 +1,17 @@
+[project]
+name = "e098-wavkan-mother-wavelet"
+version = "0.1.0"
+description = "ExperimentsAI E000098: choice of mother wavelet in Wav-KAN regression"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch",
+    "torchvision",
+    "numpy",
+    "scipy",
+    "pyyaml",
+    "scikit-learn",
+    "matplotlib",
+]
+
+[tool.uv]
+package = false

@@ -1,0 +1,17 @@
+{
+ "task": "planck",
+ "arm": "morlet",
+ "seed": 1,
+ "data_seed": 101,
+ "cfg": {
+  "lr": 0.00404081444103605,
+  "weight_decay": 0.0018459174325150612,
+  "head_init_mult": 2.9170212181411648,
+  "one_minus_beta2": 0.00913189243213935
+ },
+ "val_nrmse": 0.09701777994632721,
+ "test_nrmse": 0.10174059122800827,
+ "train_seconds": 10.29664338499424,
+ "diverged": false,
+ "params": 4367
+}

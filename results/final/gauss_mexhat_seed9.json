@@ -1,0 +1,17 @@
+{
+ "task": "gauss",
+ "arm": "mexhat",
+ "seed": 9,
+ "data_seed": 109,
+ "cfg": {
+  "lr": 0.019381260670006586,
+  "weight_decay": 2.241789235525932e-05,
+  "head_init_mult": 1.3322444297739502,
+  "one_minus_beta2": 0.034118270828304265
+ },
+ "val_nrmse": 0.003296248149126768,
+ "test_nrmse": 0.002922491170465946,
+ "train_seconds": 10.476457926997682,
+ "diverged": false,
+ "params": 4367
+}

@@ -1,0 +1,17 @@
+{
+ "task": "relmom",
+ "arm": "mexhat",
+ "seed": 10,
+ "data_seed": 110,
+ "cfg": {
+  "lr": 0.02877436381993379,
+  "weight_decay": 6.0346924636322547e-05,
+  "head_init_mult": 0.6058594929632919,
+  "one_minus_beta2": 0.010302492747614045
+ },
+ "val_nrmse": 0.0023150930646806955,
+ "test_nrmse": 0.002339014783501625,
+ "train_seconds": 10.407752426021034,
+ "diverged": false,
+ "params": 4367
+}

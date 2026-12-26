@@ -1,0 +1,17 @@
+{
+ "task": "coulomb",
+ "arm": "morlet",
+ "seed": 14,
+ "data_seed": 114,
+ "cfg": {
+  "lr": 0.02698660798624521,
+  "weight_decay": 0.0048775232048240144,
+  "head_init_mult": 0.20947046601022046,
+  "one_minus_beta2": 0.009546111015009396
+ },
+ "val_nrmse": 0.3734365701675415,
+ "test_nrmse": 0.37712422013282776,
+ "train_seconds": 10.486701707006432,
+ "diverged": false,
+ "params": 4478
+}

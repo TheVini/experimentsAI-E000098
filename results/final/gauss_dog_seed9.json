@@ -1,0 +1,17 @@
+{
+ "task": "gauss",
+ "arm": "dog",
+ "seed": 9,
+ "data_seed": 109,
+ "cfg": {
+  "lr": 0.004082690452273243,
+  "weight_decay": 0.0004904044945090473,
+  "head_init_mult": 1.1099981275498556,
+  "one_minus_beta2": 0.044059771659645225
+ },
+ "val_nrmse": 0.0034238426014781,
+ "test_nrmse": 0.003675963031128049,
+ "train_seconds": 9.008778965013335,
+ "diverged": false,
+ "params": 4367
+}

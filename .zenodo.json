@@ -1,0 +1,20 @@
+{
+  "title": "E000098: Which mother wavelet should a Wav-KAN regression model use? Mexican hat, Morlet, derivative of Gaussian and Shannon on four closed-form formulas",
+  "upload_type": "dataset",
+  "description": "Every Wav-KAN regression model in this repository used the Mexican hat as mother wavelet without testing it. We trained a two-layer Wav-KAN of about 4 400 parameters with four wavelets (Mexican hat, real Morlet at frequency 5, derivative of a Gaussian, real Shannon) on four closed-form formulas, tuning each of the 16 cells with 12 independent trials of 3 tuning seeds, and using 10 seeds to select the best and worst wavelet per formula and 10 new-data seeds to confirm. The pre-registered claim is supported: on all four formulas the best wavelet has a 50 to 90 times lower test nRMSE than the worst (Holm p < 1e-12; Morlet and Shannon are far worse, partly because their settings were not tuned), and the best wavelet is not the same on all formulas: the Mexican hat is best on two (gauss 0.58 [0.53, 0.63] of the derivative of a Gaussian) and the derivative of a Gaussian on two (the Mexican hat is 1.68 and 1.80 times worse), with a tie on planck. The Mexican hat used by earlier experiments therefore costs a factor 1.7 to 1.9 on half of the formulas. Scope is four smooth formulas, one width and one optimizer. Code in this record is released under the MIT License; text and results under CC BY 4.0.",
+  "creators": [
+    {
+      "name": "Gomes de Barros, Vinicius",
+      "orcid": "0009-0008-5124-9603"
+    }
+  ],
+  "keywords": [
+    "Wav-KAN",
+    "mother wavelet",
+    "regression",
+    "closed-form formulas"
+  ],
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "publication_date": "2026-12-26"
+}

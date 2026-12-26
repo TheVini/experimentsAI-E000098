@@ -1,0 +1,142 @@
+{
+ "tasks": {
+  "gauss": {
+   "best": "mexhat",
+   "worst": "morlet",
+   "selection_gm": {
+    "mexhat": 0.0024612873083392044,
+    "morlet": 0.11172554160689772,
+    "dog": 0.004258377584244227,
+    "shannon": 0.03017188655477641
+   },
+   "confirmation_gm": {
+    "mexhat": 0.002443949416296246,
+    "morlet": 0.11500835884451453,
+    "dog": 0.004226856342868181,
+    "shannon": 0.03653877664272561
+   },
+   "confirm_ratio": 0.02125018947188301,
+   "ci95": [
+    0.01742557833265154,
+    0.025914236186054602
+   ],
+   "df": 10.502156300032757,
+   "p_raw": 3.5478027878350775e-13,
+   "selection_ratio_worst_over_best": 45.39313278395217,
+   "diverged": {
+    "mexhat": 0,
+    "morlet": 0,
+    "dog": 0,
+    "shannon": 0
+   },
+   "p_holm": 3.5478027878350775e-13,
+   "rejected": true
+  },
+  "relmom": {
+   "best": "dog",
+   "worst": "morlet",
+   "selection_gm": {
+    "mexhat": 0.002411717720721163,
+    "morlet": 0.08938144513895782,
+    "dog": 0.0014614891817331436,
+    "shannon": 0.04423136730724505
+   },
+   "confirmation_gm": {
+    "mexhat": 0.0023534675750089,
+    "morlet": 0.08176711136548079,
+    "dog": 0.0013687940793612099,
+    "shannon": 0.04001969179630721
+   },
+   "confirm_ratio": 0.016740154525491362,
+   "ci95": [
+    0.01445996762646593,
+    0.019379903245732143
+   ],
+   "df": 17.143058450336984,
+   "p_raw": 4.068616677443755e-21,
+   "selection_ratio_worst_over_best": 61.157787725094614,
+   "diverged": {
+    "mexhat": 0,
+    "morlet": 0,
+    "dog": 0,
+    "shannon": 0
+   },
+   "p_holm": 1.2205850032331265e-20,
+   "rejected": true
+  },
+  "coulomb": {
+   "best": "dog",
+   "worst": "morlet",
+   "selection_gm": {
+    "mexhat": 0.010163042863030304,
+    "morlet": 0.3342075423893,
+    "dog": 0.005846532438514642,
+    "shannon": 0.30968911553751166
+   },
+   "confirmation_gm": {
+    "mexhat": 0.011400787349750146,
+    "morlet": 0.3343076520079565,
+    "dog": 0.006138797858170797,
+    "shannon": 0.2999268477950866
+   },
+   "confirm_ratio": 0.0183627201510323,
+   "ci95": [
+    0.01626243521381827,
+    0.020734255780992514
+   ],
+   "df": 11.3631875493873,
+   "p_raw": 1.669921469019767e-16,
+   "selection_ratio_worst_over_best": 57.16337776348814,
+   "diverged": {
+    "mexhat": 0,
+    "morlet": 0,
+    "dog": 0,
+    "shannon": 0
+   },
+   "p_holm": 3.339842938039534e-16,
+   "rejected": true
+  },
+  "planck": {
+   "best": "mexhat",
+   "worst": "morlet",
+   "selection_gm": {
+    "mexhat": 0.0012359988367882805,
+    "morlet": 0.09788939340141992,
+    "dog": 0.001340065638295343,
+    "shannon": 0.04100248301414808
+   },
+   "confirmation_gm": {
+    "mexhat": 0.0012345575979966822,
+    "morlet": 0.11055831251430792,
+    "dog": 0.0012036380399977774,
+    "shannon": 0.047757751941616494
+   },
+   "confirm_ratio": 0.011166574180814416,
+   "ci95": [
+    0.010269952398725732,
+    0.012141475840832782
+   ],
+   "df": 17.839823539324573,
+   "p_raw": 7.962763785248378e-27,
+   "selection_ratio_worst_over_best": 79.19861288525453,
+   "diverged": {
+    "mexhat": 0,
+    "morlet": 0,
+    "dog": 0,
+    "shannon": 0
+   },
+   "p_holm": 3.185105514099351e-26,
+   "rejected": true
+  }
+ },
+ "criterion_A": true,
+ "criterion_B": true,
+ "n_rejected": 4,
+ "H1": true,
+ "best_by_task": {
+  "gauss": "mexhat",
+  "relmom": "dog",
+  "coulomb": "dog",
+  "planck": "mexhat"
+ }
+}

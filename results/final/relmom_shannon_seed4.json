@@ -1,0 +1,17 @@
+{
+ "task": "relmom",
+ "arm": "shannon",
+ "seed": 4,
+ "data_seed": 104,
+ "cfg": {
+  "lr": 0.021258814369110555,
+  "weight_decay": 5.805663377632271e-05,
+  "head_init_mult": 0.9128175422671891,
+  "one_minus_beta2": 0.05923880248846979
+ },
+ "val_nrmse": 0.05237029492855072,
+ "test_nrmse": 0.05336133763194084,
+ "train_seconds": 11.649179577012546,
+ "diverged": false,
+ "params": 4367
+}

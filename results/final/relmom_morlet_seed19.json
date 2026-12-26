@@ -1,0 +1,17 @@
+{
+ "task": "relmom",
+ "arm": "morlet",
+ "seed": 19,
+ "data_seed": 119,
+ "cfg": {
+  "lr": 0.02621113701555438,
+  "weight_decay": 1.8340836359880404e-05,
+  "head_init_mult": 0.9185381514861463,
+  "one_minus_beta2": 0.005557580977734232
+ },
+ "val_nrmse": 0.07790035009384155,
+ "test_nrmse": 0.07447011023759842,
+ "train_seconds": 10.222844792995602,
+ "diverged": false,
+ "params": 4367
+}

@@ -1,0 +1,17 @@
+{
+ "task": "planck",
+ "arm": "shannon",
+ "seed": 5,
+ "data_seed": 105,
+ "cfg": {
+  "lr": 0.014913008020365043,
+  "weight_decay": 1.921701172223147e-05,
+  "head_init_mult": 0.9348657528884339,
+  "one_minus_beta2": 0.09221203346796612
+ },
+ "val_nrmse": 0.047521818429231644,
+ "test_nrmse": 0.048334263265132904,
+ "train_seconds": 11.680159656010801,
+ "diverged": false,
+ "params": 4367
+}

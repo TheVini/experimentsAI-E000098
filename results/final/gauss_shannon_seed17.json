@@ -1,0 +1,17 @@
+{
+ "task": "gauss",
+ "arm": "shannon",
+ "seed": 17,
+ "data_seed": 117,
+ "cfg": {
+  "lr": 0.022901259765391434,
+  "weight_decay": 0.0011864127437914986,
+  "head_init_mult": 0.26165967671193263,
+  "one_minus_beta2": 0.01385323313656401
+ },
+ "val_nrmse": 0.030396634712815285,
+ "test_nrmse": 0.02944399230182171,
+ "train_seconds": 11.648840635985835,
+ "diverged": false,
+ "params": 4367
+}
